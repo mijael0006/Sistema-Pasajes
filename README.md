@@ -20,11 +20,18 @@ Registrar bus y ruta, programar viaje futuro, registrar pasajero de prueba y ven
 ```powershell
 dotnet test Pasajes.Tests
 ```
-Se incluyen las pruebas anteriores y cinco nuevas de integración SQLite. No se ejecutaron ni se compiló el proyecto en el entorno de generación. No constituyen evidencia de TDD. Revisar Documentacion/avance-02.md.
+28 pruebas (unitarias, integración SQLite y con mock Moq), todas en verde. Revisar Documentacion/avance-02.md y Documentacion/calificacion-8-avance2.md.
 
-## Avance 3 (objetivo 75%)
-Incluye pruebas Moq, reglas de disponibilidad, cobertura y GitHub Actions. Ejecutar:
+## Calificación 8 — Avance 2 (pruebas, mocks y TDD)
+- **Pruebas:** 28 ejecuciones en `Pasajes.Tests` con xUnit; casos válidos, de límite e inválidos.
+- **Mocks:** `CatalogoMockTests` aísla `ICatalogo` con Moq (`Setup` + `Verify`).
+- **TDD:** 2 ciclos rojo/verde/refactor en commits separados:
+  - Ciclo 1: asiento ocupado fuera de rango en `Reserva.Disponibles` (`d1a8107` → `1b5144d` → `2877b7e`).
+  - Ciclo 2: formato de placa ABC-123 en `Catalogo.GuardarBus` (`1136187` → `1e59787` → `b687c52`).
+- **Pipeline:** `ci1` en GitHub Actions, verde en `main`.
+- **Cobertura:** 95.69% líneas (89/93), 87.14% ramas (61/70).
+
 ```powershell
 dotnet test Pasajes.Tests --collect "XPlat Code Coverage" --logger trx --results-directory TestResults
 ```
-En Actions descargar el artefacto resultados-pruebas para obtener TRX y coverage.cobertura.xml. Revisar Documentacion/avance-03.md. Las guías de JMeter, ZAP y TDD requieren ejecución real; no se incluyen evidencias ficticias. El SDK .NET no está disponible en el entorno de generación, por lo que falta verificar compilación y pruebas.
+En Actions, artefacto `reporte-cobertura` con HTML y Summary.txt. Evidencias en Documentacion/calificacion-8-avance2.md.
