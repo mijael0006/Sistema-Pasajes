@@ -2,7 +2,7 @@
 
 **Proyecto:** Sistema-Pasajes (venta y reserva de pasajes)
 **Repositorio:** https://github.com/yoarit/Sistema-Pasajes
-**Integrantes:** Miguel [Apellido], Julio Arística
+**Integrantes:** Miguel Fuentes Choque, Julio Arística
 
 ---
 

@@ -1,6 +1,8 @@
 # SistemaPasajes - avance 3
 Sistema de escritorio C# WinForms, .NET 8, Minimal API y SQLite. Catálogo de buses y rutas, viajes, pasajeros, venta, cancelación e historial. Acceso local con dos roles.
 
+**Integrantes:** Miguel Fuentes Choque, Julio Arística
+
 ## Ejecutar
 Visual Studio 2022 con desarrollo de escritorio .NET y ASP.NET, SDK .NET 8. Abrir SistemaPasajes.sln. En PowerShell desde la carpeta de la solución:
 
