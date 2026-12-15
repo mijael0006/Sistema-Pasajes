@@ -8,4 +8,5 @@ public class ReservaTests
     [Fact] public void BusVacio() => Assert.Equal(new[]{1},Reserva.Disponibles(1,Array.Empty<int>()));
     [Theory] [InlineData(0)] [InlineData(81)]
     public void CapacidadInvalida(int capacidad) => Assert.Throws<ArgumentException>(()=>Reserva.Disponibles(capacidad,Array.Empty<int>()));
+    [Fact] public void OcupadoFueraDeRango() => Assert.Throws<ArgumentException>(()=>Reserva.Disponibles(4,new[]{0,99}));
 }
