@@ -10,12 +10,13 @@ public interface ICatalogo
 }
 public class Catalogo(ICatalogo datos)
 {
+    private static readonly System.Text.RegularExpressions.Regex FormatoPlaca = new(@"^[A-Z]{3}-\d{3}$", System.Text.RegularExpressions.RegexOptions.Compiled);
     public List<Bus> Buses() => datos.Buses();
     public List<Ruta> Rutas() => datos.Rutas();
     public void GuardarBus(Bus bus)
     {
         var placa = bus.Placa?.Trim().ToUpperInvariant() ?? "";
-        if (!System.Text.RegularExpressions.Regex.IsMatch(placa, @"^[A-Z]{3}-\d{3}$") || bus.Capacidad < 1 || bus.Capacidad > 80)
+        if (!FormatoPlaca.IsMatch(placa) || bus.Capacidad < 1 || bus.Capacidad > 80)
             throw new ArgumentException("Ingrese placa con formato ABC-123 y capacidad entre 1 y 80.");
         datos.GuardarBus(bus with { Placa = placa });
     }
