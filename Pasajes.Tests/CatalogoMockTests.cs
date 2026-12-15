@@ -44,4 +44,13 @@ public class CatalogoMockTests
         Assert.Throws<ArgumentException>(() => servicio.GuardarRuta(new Ruta(0,"Arequipa","Cusco",monto)));
         datos.Verify(d => d.GuardarRuta(It.IsAny<Ruta>()), Times.Never);
     }
+    [Theory]
+    [InlineData("123")] [InlineData("abc123")] [InlineData("A-1")]
+    public void PlacaMalFormada(string placa)
+    {
+        var datos = new Mock<ICatalogo>();
+        var servicio = new Catalogo(datos.Object);
+        Assert.Throws<ArgumentException>(() => servicio.GuardarBus(new Bus(0, placa, 40)));
+        datos.Verify(d => d.GuardarBus(It.IsAny<Bus>()), Times.Never);
+    }
 }
