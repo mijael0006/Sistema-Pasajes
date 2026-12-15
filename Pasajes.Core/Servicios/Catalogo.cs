@@ -14,9 +14,10 @@ public class Catalogo(ICatalogo datos)
     public List<Ruta> Rutas() => datos.Rutas();
     public void GuardarBus(Bus bus)
     {
-        if (string.IsNullOrWhiteSpace(bus.Placa) || bus.Capacidad < 1 || bus.Capacidad > 80)
-            throw new ArgumentException("Ingrese placa y capacidad entre 1 y 80.");
-        datos.GuardarBus(bus with { Placa = bus.Placa.Trim().ToUpperInvariant() });
+        var placa = bus.Placa?.Trim().ToUpperInvariant() ?? "";
+        if (!System.Text.RegularExpressions.Regex.IsMatch(placa, @"^[A-Z]{3}-\d{3}$") || bus.Capacidad < 1 || bus.Capacidad > 80)
+            throw new ArgumentException("Ingrese placa con formato ABC-123 y capacidad entre 1 y 80.");
+        datos.GuardarBus(bus with { Placa = placa });
     }
     public void GuardarRuta(Ruta ruta)
     {
